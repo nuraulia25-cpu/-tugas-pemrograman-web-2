@@ -3,11 +3,11 @@
     <x-slot:title>
         {{ $title }}
     </x-slot>
-        @if (session("success"))
-            <div class="alert alert-success" role="alert">
-                 {{ session("success") }}
-            </div>
-         @endif
+    @if (session('success'))
+        <div class="alert alert-success" role="alert">
+            {{ session('success') }}
+        </div>
+    @endif
 
     <a class="btn btn-primary my-2 py-2" href="{{ route('apotek.create') }}">Tambah Data Apotek</a>
 
@@ -41,7 +41,7 @@
                             @method('delete')
 
                             <button type="submit" class="btn btn-danger btn-sm"
-                            onclick="return confirm('Yakin ingin menghapus data ini?')">Delete</button>
+                                onclick="return confirm('Yakin ingin menghapus data ini?')">Delete</button>
                         </form>
                     </td>
                 </tr>
