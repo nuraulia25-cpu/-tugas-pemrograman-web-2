@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ApotekController;
+use App\Http\Controllers\SupplierController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -12,6 +13,8 @@ Route::get('/apotek/{apotek}/edit', [ApotekController::class, 'edit'])->name('ap
 Route::put('/apotek/{apotek}', [ApotekController::class, 'update'])->name('apotek.update');
 Route::delete('/apotek/{apotek}', [ApotekController::class, 'destroy'])->name('apotek.destroy');
 Route::get('/apotek/{apotek}', [ApotekController::class, 'show'])->name('apotek.show');
+
+Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
 
 Route::get('/', function () {
     return to_route('apotek.index');

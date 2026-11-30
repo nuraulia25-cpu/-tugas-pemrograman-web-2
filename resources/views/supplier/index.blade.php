@@ -1,0 +1,36 @@
+
+<x-app>
+
+    <x-slot:title>{{ $title }}</x-slot>
+
+    @if (session("success"))
+        <div class="alert alert-success" role="alert">
+            {{ session("success") }}
+        </div>
+    @endif
+
+    <table id="example" class="table table-bordered border-dark table-hover">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Nama Supplier</th>
+                <th scope="col">Alamat</th>
+                <th scope="col">Telepon</th>
+                <th scope="col">Email</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach ($suppliers as $supplier)
+                <tr>
+                    <th scope="row">{{ $loop->iteration }}</th>
+                    <td>{{ $supplier->nama_supplier }}</td>
+                    <td>{{ $supplier->alamat }}</td>
+                    <td>{{ $supplier->telepon }}</td>
+                    <td>{{ $supplier->email }}</td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+
+</x-app>
