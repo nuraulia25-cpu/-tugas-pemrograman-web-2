@@ -2,6 +2,18 @@
 
     <x-slot:title>{{ $title }}</x-slot>
 
+    @if (session('success'))
+        <div class="alert alert-success">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <div class="mb-3">
+        <a href="{{ route('pembelian.create') }}" class="btn btn-primary">
+            Tambah Pembelian
+        </a>
+    </div>
+
     <table id="example" class="table table-bordered border-dark table-hover">
         <thead>
             <tr>
