@@ -40,6 +40,15 @@
                         <a href="{{ route('supplier.edit', $supplier->id) }}" class="btn btn-warning btn-sm">
                             Edit
                         </a>
+                    <form action="{{ route('supplier.destroy', $supplier->id) }}" method="POST" class="d-inline">
+                        @csrf
+                        @method('DELETE')
+
+                        <button type="submit" class="btn btn-danger btn-sm"
+                            onclick="return confirm('Yakin ingin menghapus data supplier ini?')">
+                            Hapus
+                        </button>
+                    </form>
                     </td>
                 </tr>
                 @endforeach
