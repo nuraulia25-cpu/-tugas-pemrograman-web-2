@@ -111,4 +111,15 @@ class PembelianController extends Controller
         return redirect()->route('pembelian.index')
             ->with('success', 'Data Pembelian berhasil diubah');
     }
+
+        /**
+     * Menghapus data pembelian.
+     */
+    public function destroy(Pembelian $pembelian)
+    {
+        $pembelian->delete();
+
+        return redirect()->route('pembelian.index')
+            ->with('success', 'Data Pembelian berhasil dihapus');
+    }
 }

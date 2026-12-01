@@ -44,6 +44,15 @@
                         <a href="{{ route('pembelian.edit', $pembelian->id) }}" class="btn btn-warning btn-sm">
                             Edit
                         </a>
+                            <form action="{{ route('pembelian.destroy', $pembelian->id) }}" method="POST" class="d-inline">
+                            @csrf
+                            @method('DELETE')
+
+                            <button type="submit" class="btn btn-danger btn-sm"
+                                onclick="return confirm('Yakin ingin menghapus data pembelian ini?')">
+                                Hapus
+                            </button>
+                        </form>
                     </td>
                 </tr>
             @endforeach

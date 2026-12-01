@@ -27,6 +27,7 @@ Route::get('/pembelian', [PembelianController::class, 'index'])->name('pembelian
 Route::get('/pembelian/create', [PembelianController::class, 'create'])->name('pembelian.create');
 Route::post('/pembelian', [PembelianController::class, 'store'])->name('pembelian.store');
 Route::get('/pembelian/{pembelian}/edit', [PembelianController::class, 'edit'])->name('pembelian.edit');
+Route::delete('/pembelian/{pembelian}', [PembelianController::class, 'destroy'])->name('pembelian.destroy');
 Route::put('/pembelian/{pembelian}', [PembelianController::class, 'update'])->name('pembelian.update');
 
 Route::get('/', function () {
