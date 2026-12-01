@@ -9,10 +9,16 @@
         </div>
     @endif
 
+    <div class="mb-3">
+        <a href="{{ route('supplier.create') }}" class="btn btn-primary">
+            Tambah Data Supplier
+        </a>
+    </div>    
+
     <table id="example" class="table table-bordered border-dark table-hover">
         <thead>
             <tr>
-                <th scope="col">#</th>
+                <th scope="col">No</th>
                 <th scope="col">Nama Supplier</th>
                 <th scope="col">Alamat</th>
                 <th scope="col">Telepon</th>

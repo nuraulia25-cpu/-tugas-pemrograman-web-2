@@ -19,4 +19,39 @@ class SupplierController extends Controller
             
             ]);
     }
+
+            /**
+     * Menampilkan form tambah data supplier.
+     */
+    public function create()
+    {
+        return view('supplier.create', [
+            'title' => 'Tambah Data Supplier',
+        ]);
+    }
+
+    /**
+     * Menyimpan data supplier.
+     */
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'nama_supplier' => 'required',
+            'alamat' => 'required',
+            'telepon' => 'required|numeric',
+            'email' => 'required|email',
+        ], [
+            'nama_supplier.required' => 'Nama supplier wajib di input',
+            'alamat.required' => 'Alamat wajib di input',
+            'telepon.numeric' => 'Telepon harus berupa angka',
+            'email.required' => 'Email wajib di input',
+            'email.email' => 'Format email tidak valid',
+        ]);
+
+        Supplier::create($validated);
+
+        return redirect()->route('supplier.index')
+            ->with('success', 'Data Supplier berhasil ditambahkan');
+    }
 }
+ 

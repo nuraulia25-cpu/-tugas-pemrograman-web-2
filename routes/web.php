@@ -15,6 +15,8 @@ Route::delete('/apotek/{apotek}', [ApotekController::class, 'destroy'])->name('a
 Route::get('/apotek/{apotek}', [ApotekController::class, 'show'])->name('apotek.show');
 
 Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
+Route::get('/supplier/create', [SupplierController::class, 'create'])->name('supplier.create');
+Route::post('/supplier', [SupplierController::class, 'store'])->name('supplier.store');
 
 Route::get('/', function () {
     return to_route('apotek.index');

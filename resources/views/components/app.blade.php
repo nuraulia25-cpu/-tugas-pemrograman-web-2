@@ -13,6 +13,29 @@
 
 <body>
 
+        <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg bg-white navbar-light shadow-sm">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{{ route('apotek.index') }}">
+                APOTEK
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarNav" aria-controls="navbarNav"
+                aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="{{ route('apotek.index') }}">Apotek</a>
+                    <a class="nav-link" href="{{ route('supplier.index') }}">Supplier</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Akhir Navbar -->
     
     <div class="bg-primary py-5 text-center text-white">
         <h1 class="fw-bold">{{ $title }}</h1>
