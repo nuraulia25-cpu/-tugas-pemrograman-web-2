@@ -26,6 +26,8 @@ Route::delete('/supplier/{supplier}', [SupplierController::class, 'destroy'])->n
 Route::get('/pembelian', [PembelianController::class, 'index'])->name('pembelian.index');
 Route::get('/pembelian/create', [PembelianController::class, 'create'])->name('pembelian.create');
 Route::post('/pembelian', [PembelianController::class, 'store'])->name('pembelian.store');
+Route::get('/pembelian/{pembelian}/edit', [PembelianController::class, 'edit'])->name('pembelian.edit');
+Route::put('/pembelian/{pembelian}', [PembelianController::class, 'update'])->name('pembelian.update');
 
 Route::get('/', function () {
     return to_route('apotek.index');

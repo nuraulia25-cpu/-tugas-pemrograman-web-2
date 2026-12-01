@@ -25,6 +25,7 @@
                 <th scope="col">Jumlah</th>
                 <th scope="col">Harga Beli</th>
                 <th scope="col">Total</th>
+                <th scope="col">Aksi</th>
             </tr>
         </thead>
 
@@ -39,6 +40,11 @@
                     <td>{{ $pembelian->jumlah }}</td>
                     <td>{{ $pembelian->harga_beli }}</td>
                     <td>{{ $pembelian->total }}</td>
+                    <td>
+                        <a href="{{ route('pembelian.edit', $pembelian->id) }}" class="btn btn-warning btn-sm">
+                            Edit
+                        </a>
+                    </td>
                 </tr>
             @endforeach
         </tbody>
