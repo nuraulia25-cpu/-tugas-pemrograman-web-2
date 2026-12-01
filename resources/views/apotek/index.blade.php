@@ -11,7 +11,7 @@
 
     <a class="btn btn-primary my-2 py-2" href="{{ route('apotek.create') }}">Tambah Data Apotek</a>
 
-    <table class="table table-bordered border-dark table-hover">
+    <table id="example" class="table table-bordered border-dark table-hover">
         <thead>
             <tr>
                 <th>No</th>
