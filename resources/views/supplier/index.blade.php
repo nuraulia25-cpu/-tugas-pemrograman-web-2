@@ -1,4 +1,3 @@
-
 <x-app>
 
     <x-slot:title>{{ $title }}</x-slot>
@@ -39,6 +38,9 @@
                     <td>
                         <a href="{{ route('supplier.edit', $supplier->id) }}" class="btn btn-warning btn-sm">
                             Edit
+                        </a>
+                        <a href="{{ route('supplier.show', $supplier->id) }}" class="btn btn-info btn-sm">
+                            Detail
                         </a>
                     <form action="{{ route('supplier.destroy', $supplier->id) }}" method="POST" class="d-inline">
                         @csrf

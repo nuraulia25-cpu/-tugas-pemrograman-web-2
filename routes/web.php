@@ -18,6 +18,7 @@ Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.in
 Route::get('/supplier/create', [SupplierController::class, 'create'])->name('supplier.create');
 Route::post('/supplier', [SupplierController::class, 'store'])->name('supplier.store');
 Route::get('/supplier/{supplier}/edit', [SupplierController::class, 'edit'])->name('supplier.edit');
+Route::get('/supplier/{supplier}', [SupplierController::class, 'show'])->name('supplier.show');
 Route::put('/supplier/{supplier}', [SupplierController::class, 'update'])->name('supplier.update');
 Route::delete('/supplier/{supplier}', [SupplierController::class, 'destroy'])->name('supplier.destroy');
 

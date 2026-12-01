@@ -91,6 +91,17 @@ class SupplierController extends Controller
     }
 
         /**
+     * Menampilkan detail data supplier.
+     */
+    public function show(Supplier $supplier)
+    {
+        return view('supplier.show', [
+            'title' => 'Detail Supplier',
+            'supplier' => $supplier,
+        ]);
+    }
+
+        /**
      * Menghapus data supplier.
      */
     public function destroy(Supplier $supplier)
