@@ -1,0 +1,35 @@
+<x-app>
+
+    <x-slot:title>{{ $title }}</x-slot>
+
+    <table id="example" class="table table-bordered border-dark table-hover">
+        <thead>
+            <tr>
+                <th scope="col">No</th>
+                <th scope="col">Supplier</th>
+                <th scope="col">Nomor Faktur</th>
+                <th scope="col">Tanggal Pembelian</th>
+                <th scope="col">Nama Obat</th>
+                <th scope="col">Jumlah</th>
+                <th scope="col">Harga Beli</th>
+                <th scope="col">Total</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach ($pembelians as $pembelian)
+                <tr>
+                    <th scope="row">{{ $loop->iteration }}</th>
+                    <td>{{ $pembelian->supplier->nama_supplier }}</td>
+                    <td>{{ $pembelian->nomor_faktur }}</td>
+                    <td>{{ $pembelian->tanggal_pembelian }}</td>
+                    <td>{{ $pembelian->nama_obat }}</td>
+                    <td>{{ $pembelian->jumlah }}</td>
+                    <td>{{ $pembelian->harga_beli }}</td>
+                    <td>{{ $pembelian->total }}</td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+
+</x-app>

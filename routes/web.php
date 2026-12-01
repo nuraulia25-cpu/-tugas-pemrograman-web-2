@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\ApotekController;
 use App\Http\Controllers\SupplierController;
+use App\Http\Controllers\PembelianController;
 use Illuminate\Support\Facades\Route;
 
 
@@ -21,6 +22,8 @@ Route::get('/supplier/{supplier}/edit', [SupplierController::class, 'edit'])->na
 Route::get('/supplier/{supplier}', [SupplierController::class, 'show'])->name('supplier.show');
 Route::put('/supplier/{supplier}', [SupplierController::class, 'update'])->name('supplier.update');
 Route::delete('/supplier/{supplier}', [SupplierController::class, 'destroy'])->name('supplier.destroy');
+
+Route::get('/pembelian', [PembelianController::class, 'index'])->name('pembelian.index');
 
 Route::get('/', function () {
     return to_route('apotek.index');

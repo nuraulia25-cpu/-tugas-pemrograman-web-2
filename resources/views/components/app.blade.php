@@ -30,6 +30,7 @@
                 <div class="navbar-nav ms-auto">
                     <a class="nav-link" href="{{ route('apotek.index') }}">Apotek</a>
                     <a class="nav-link" href="{{ route('supplier.index') }}">Supplier</a>
+                    <a class="nav-link" href="{{ route('pembelian.index') }}">Pembelian</a>
                 </div>
             </div>
         </div>
