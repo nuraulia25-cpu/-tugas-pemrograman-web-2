@@ -44,6 +44,9 @@
                         <a href="{{ route('pembelian.edit', $pembelian->id) }}" class="btn btn-warning btn-sm">
                             Edit
                         </a>
+                        <a href="{{ route('pembelian.show', $pembelian->id) }}" class="btn btn-info btn-sm">
+                            Detail
+                        </a>
                             <form action="{{ route('pembelian.destroy', $pembelian->id) }}" method="POST" class="d-inline">
                             @csrf
                             @method('DELETE')

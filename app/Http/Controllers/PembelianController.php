@@ -122,4 +122,15 @@ class PembelianController extends Controller
         return redirect()->route('pembelian.index')
             ->with('success', 'Data Pembelian berhasil dihapus');
     }
+
+        /**
+     * Menampilkan detail data pembelian.
+     */
+    public function show(Pembelian $pembelian)
+    {
+        return view('pembelian.show', [
+            'title' => 'Detail Pembelian',
+            'pembelian' => $pembelian,
+        ]);
+    }
 }
