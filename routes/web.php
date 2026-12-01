@@ -17,6 +17,8 @@ Route::get('/apotek/{apotek}', [ApotekController::class, 'show'])->name('apotek.
 Route::get('/supplier', [SupplierController::class, 'index'])->name('supplier.index');
 Route::get('/supplier/create', [SupplierController::class, 'create'])->name('supplier.create');
 Route::post('/supplier', [SupplierController::class, 'store'])->name('supplier.store');
+Route::get('/supplier/{supplier}/edit', [SupplierController::class, 'edit'])->name('supplier.edit');
+Route::put('/supplier/{supplier}', [SupplierController::class, 'update'])->name('supplier.update');
 
 Route::get('/', function () {
     return to_route('apotek.index');

@@ -53,5 +53,41 @@ class SupplierController extends Controller
         return redirect()->route('supplier.index')
             ->with('success', 'Data Supplier berhasil ditambahkan');
     }
+
+        /**
+     * Menampilkan form ubah data supplier.
+     */
+    public function edit(Supplier $supplier)
+    {
+        return view('supplier.edit', [
+            'title' => 'Ubah Data Supplier',
+            'supplier' => $supplier,
+        ]);
+    }
+
+    /**
+     * Menyimpan perubahan data supplier.
+     */
+    public function update(Request $request, Supplier $supplier)
+    {
+        $validated = $request->validate([
+            'nama_supplier' => 'required',
+            'alamat' => 'required',
+            'telepon' => 'required|numeric',
+            'email' => 'required|email',
+        ], [
+            'nama_supplier.required' => 'Nama supplier wajib di input',
+            'alamat.required' => 'Alamat wajib di input',
+            'telepon.required' => 'Telepon wajib di input',
+            'telepon.numeric' => 'Telepon harus berupa angka',
+            'email.required' => 'Email wajib di input',
+            'email.email' => 'Format email tidak valid',
+        ]);
+
+        $supplier->update($validated);
+
+        return redirect()->route('supplier.index')
+            ->with('success', 'Data Supplier berhasil diubah');
+    }
 }
  
